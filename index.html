@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidrate-se</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:
+radial-gradient(circle at top left,#ffffff,#dff6ff,#8bdcff),
+linear-gradient(180deg,#e8faff,#bdefff,#52bff5);
+color:#24516b;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+body::before{
+content:"💧 ☁️ 💧 ☁️ 💧 ☁️ 💧";
+position:fixed;
+inset:0;
+font-size:34px;
+line-height:95px;
+word-spacing:35px;
+opacity:.12;
+pointer-events:none;
+z-index:-1;
+}
+
+.container{
+max-width:520px;
+margin:auto;
+padding:22px;
+min-height:100vh;
+}
+
+.card{
+background:rgba(255,255,255,.90);
+border-radius:30px;
+padding:22px;
+margin-top:18px;
+box-shadow:0 14px 35px rgba(55,160,220,.22);
+border:1px solid rgba(255,255,255,.85);
+}
+
+.logo{
+font-size:58px;
+text-align:center;
+}
+
+h1,h2{
+text-align:center;
+color:#2b86b8;
+margin-top:10px;
+}
+
+.sub{
+text-align:center;
+color:#47738c;
+font-weight:bold;
+margin-top:8px;
+}
+
+.garrafaBox{
+display:flex;
+justify-content:center;
+margin:20px 0;
+}
+
+.garrafa{
+width:130px;
+height:260px;
+border:6px solid #2b86b8;
+border-radius:45px 45px 28px 28px;
+overflow:hidden;
+position:relative;
+background:#f8fdff;
+box-shadow:0 0 30px rgba(82,191,245,.35);
+}
+
+.agua{
+position:absolute;
+bottom:0;
+width:100%;
+height:0%;
+background:linear-gradient(180deg,#91ddff,#3fa9f5);
+transition:.4s;
+}
+
+.garrafa::after{
+content:"";
+position:absolute;
+top:20px;
+left:28px;
+width:24px;
+height:160px;
+background:rgba(255,255,255,.45);
+border-radius:20px;
+}
+
+.status{
+text-align:center;
+font-size:28px;
+font-weight:bold;
+color:#2b86b8;
+}
+
+.barra{
+height:16px;
+background:#dff6ff;
+border-radius:999px;
+overflow:hidden;
+margin-top:15px;
+}
+
+.progresso{
+height:100%;
+width:0%;
+background:linear-gradient(135deg,#2b86b8,#52bff5,#91ddff);
+border-radius:999px;
+transition:.3s;
+}
+
+label{
+display:block;
+margin-top:14px;
+font-weight:bold;
+color:#24516b;
+}
+
+input{
+width:100%;
+padding:15px;
+margin-top:7px;
+border-radius:18px;
+border:1px solid #91dfff;
+background:#f8fdff;
+color:#24516b;
+font-size:15px;
+}
+
+button{
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+.btn{
+width:100%;
+padding:15px;
+margin-top:14px;
+border-radius:20px;
+background:linear-gradient(135deg,#2b86b8,#52bff5,#9be7ff);
+color:white;
+font-size:16px;
+box-shadow:0 8px 22px rgba(55,160,220,.30);
+}
+
+.btn2{
+background:white;
+color:#2b86b8;
+border:2px solid #91dfff;
+}
+
+.botoes{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:12px;
+}
+
+.resumo{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:15px;
+}
+
+.box{
+background:#f0fbff;
+border:1px solid #bdefff;
+border-radius:18px;
+padding:14px;
+text-align:center;
+font-weight:bold;
+}
+
+.valor{
+font-size:24px;
+color:#2b86b8;
+margin-top:5px;
+}
+
+.copos{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:8px;
+margin-top:15px;
+}
+
+.copo{
+height:45px;
+border-radius:16px;
+border:2px solid #52bff5;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#f8fdff;
+font-size:22px;
+}
+
+.cheio{
+background:linear-gradient(135deg,#91ddff,#52bff5);
+color:white;
+}
+
+.hist{
+background:#f8fdff;
+border-left:5px solid #2b86b8;
+border-radius:16px;
+padding:12px;
+margin-top:8px;
+color:#24516b;
+font-weight:bold;
+}
+
+footer{
+text-align:center;
+font-size:12px;
+font-weight:bold;
+margin-top:22px;
+color:#47738c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">💧</div>
+<h1>Hidrate-se</h1>
+<p class="sub">Seu corpo agradece cada gole</p>
+
+<div class="card">
+<h2>Meta de hoje</h2>
+
+<div class="garrafaBox">
+<div class="garrafa">
+<div class="agua" id="agua"></div>
+</div>
+</div>
+
+<div class="status" id="status">0 / 2000 ml</div>
+
+<div class="barra">
+<div class="progresso" id="progresso"></div>
+</div>
+
+<div class="copos" id="copos"></div>
+
+<div class="botoes">
+<button class="btn" onclick="beber(200)">+200 ml</button>
+<button class="btn" onclick="beber(300)">+300 ml</button>
+<button class="btn" onclick="beber(500)">+500 ml</button>
+<button class="btn" onclick="beber(1000)">+1 litro</button>
+</div>
+
+<button class="btn btn2" onclick="zerarHoje()">Zerar hoje</button>
+</div>
+
+<div class="card">
+<h2>Configurar meta</h2>
+
+<label>Meta diária em ml</label>
+<input type="number" id="metaInput" placeholder="Ex: 2000">
+
+<button class="btn" onclick="salvarMeta()">Salvar meta</button>
+</div>
+
+<div class="card">
+<h2>Resumo</h2>
+
+<div class="resumo">
+<div class="box">
+<div>Hoje</div>
+<div class="valor" id="hojeMl">0 ml</div>
+</div>
+
+<div class="box">
+<div>Porcentagem</div>
+<div class="valor" id="porcentagem">0%</div>
+</div>
+
+<div class="box">
+<div>Dias completos</div>
+<div class="valor" id="diasCompletos">0</div>
+</div>
+
+<div class="box">
+<div>Total no mês</div>
+<div class="valor" id="totalMes">0 L</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Histórico</h2>
+<div id="historico"></div>
+</div>
+
+<footer>Hidrate-se 💙</footer>
+
+</div>
+
+<script>
+let dados = JSON.parse(localStorage.getItem("hidrateseDados")) || {
+meta:2000,
+registros:{},
+diasCompletos:0
+};
+
+function hojeISO(){
+return new Date().toISOString().slice(0,10);
+}
+
+function mesAtual(){
+return new Date().toISOString().slice(0,7);
+}
+
+function salvar(){
+localStorage.setItem("hidrateseDados", JSON.stringify(dados));
+}
+
+function valorHoje(){
+let h = hojeISO();
+return dados.registros[h] || 0;
+}
+
+function beber(ml){
+let h = hojeISO();
+dados.registros[h] = (dados.registros[h] || 0) + ml;
+salvar();
+atualizar();
+}
+
+function zerarHoje(){
+if(confirm("Zerar a água de hoje?")){
+dados.registros[hojeISO()] = 0;
+salvar();
+atualizar();
+}
+}
+
+function salvarMeta(){
+let meta = Number(document.getElementById("metaInput").value);
+
+if(!meta || meta < 500){
+alert("Digite uma meta válida.");
+return;
+}
+
+dados.meta = meta;
+document.getElementById("metaInput").value="";
+salvar();
+atualizar();
+}
+
+function atualizar(){
+let hoje = valorHoje();
+let meta = dados.meta;
+let perc = Math.min(Math.round((hoje/meta)*100),100);
+
+document.getElementById("status").innerText = hoje + " / " + meta + " ml";
+document.getElementById("hojeMl").innerText = hoje + " ml";
+document.getElementById("porcentagem").innerText = perc + "%";
+document.getElementById("progresso").style.width = perc + "%";
+document.getElementById("agua").style.height = perc + "%";
+
+let completos = Object.values(dados.registros).filter(v=>v >= meta).length;
+document.getElementById("diasCompletos").innerText = completos;
+
+let totalMes = Object.keys(dados.registros)
+.filter(d=>d.startsWith(mesAtual()))
+.reduce((s,d)=>s+dados.registros[d],0);
+
+document.getElementById("totalMes").innerText = (totalMes/1000).toFixed(1) + " L";
+
+montarCopos(perc);
+montarHistorico();
+}
+
+function montarCopos(perc){
+let copos = document.getElementById("copos");
+copos.innerHTML = "";
+
+let cheios = Math.round((perc/100)*10);
+
+for(let i=1;i<=10;i++){
+copos.innerHTML += `
+<div class="copo ${i<=cheios ? "cheio" : ""}">
+💧
+</div>`;
+}
+}
+
+function formatarData(d){
+let data = new Date(d+"T00:00:00");
+return data.toLocaleDateString("pt-BR");
+}
+
+function montarHistorico(){
+let box = document.getElementById("historico");
+box.innerHTML = "";
+
+let chaves = Object.keys(dados.registros).sort().reverse();
+
+if(chaves.length === 0){
+box.innerHTML = "<p class='sub'>Nenhum registro ainda.</p>";
+return;
+}
+
+chaves.slice(0,15).forEach(d=>{
+let ml = dados.registros[d];
+let ok = ml >= dados.meta ? "✅ meta completa" : "💧 em andamento";
+
+box.innerHTML += `
+<div class="hist">
+${formatarData(d)}<br>
+${ml} ml — ${ok}
+</div>`;
+});
+}
+
+atualizar();
+</script>
+
+</body>
+</html>
